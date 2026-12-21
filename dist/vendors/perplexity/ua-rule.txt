@@ -1,0 +1,1 @@
+(http.user_agent contains "PerplexityBot") or (http.user_agent contains "Perplexity-User")

@@ -1,0 +1,9 @@
+[[vendor]]
+id = "dup"
+display_name = "Dup"
+user_agents = ["DupBot"]
+
+[[vendor]]
+id = "dup"
+display_name = "Dup Again"
+user_agents = ["DupBot"]

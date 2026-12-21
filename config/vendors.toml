@@ -1,0 +1,125 @@
+# open-blocklist-sync vendor configuration.
+#
+# Neutral, declarative definitions of publicly documented crawler identities.
+# Every entry below references vendor-published documentation or feeds; this
+# tool never infers IP ownership on its own. Review `source_docs` and verify
+# the data against the vendor's current publications before deploying rules.
+#
+# Fields per [[vendor]]:
+#   id            unique lowercase kebab-case identifier (used in paths/set names)
+#   display_name  human-readable label
+#   enabled       included in default fetch/build selections (default: true)
+#   user_agents   publicly documented crawler User-Agent tokens
+#   ip_feeds      official IP-range feeds: url + type ("json_prefixes" | "plain_cidr")
+#   asns          publicly documented ASNs (informational, "AS<number>")
+#   static_cidrs  manually reviewed CIDRs to merge in (optional)
+#   source_docs   vendor documentation backing the entries above
+
+[[vendor]]
+id = "openai"
+display_name = "OpenAI"
+enabled = true
+user_agents = ["GPTBot", "OAI-SearchBot", "ChatGPT-User"]
+asns = []
+static_cidrs = []
+source_docs = ["https://platform.openai.com/docs/bots"]
+
+[[vendor.ip_feeds]]
+url = "https://openai.com/gptbot.json"
+type = "json_prefixes"
+
+[[vendor.ip_feeds]]
+url = "https://openai.com/searchbot.json"
+type = "json_prefixes"
+
+[[vendor.ip_feeds]]
+url = "https://openai.com/chatgpt-user.json"
+type = "json_prefixes"
+
+[[vendor]]
+id = "anthropic"
+display_name = "Anthropic"
+enabled = true
+user_agents = ["ClaudeBot", "Claude-User", "Claude-SearchBot"]
+# Anthropic documents User-Agent tokens but does not publish an official IP feed.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = [
+  "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+]
+
+[[vendor]]
+id = "perplexity"
+display_name = "Perplexity"
+enabled = true
+user_agents = ["PerplexityBot", "Perplexity-User"]
+asns = []
+static_cidrs = []
+source_docs = ["https://docs.perplexity.ai/guides/bots"]
+
+[[vendor.ip_feeds]]
+url = "https://www.perplexity.ai/perplexitybot.json"
+type = "json_prefixes"
+
+[[vendor.ip_feeds]]
+url = "https://www.perplexity.ai/perplexity-user.json"
+type = "json_prefixes"
+
+[[vendor]]
+id = "bytedance"
+display_name = "ByteDance"
+enabled = true
+user_agents = ["Bytespider"]
+# No official public IP feed or ASN publication; User-Agent token only.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = []
+
+[[vendor]]
+id = "meta"
+display_name = "Meta"
+enabled = true
+user_agents = ["meta-externalagent", "meta-externalfetcher", "FacebookBot"]
+# Meta documents crawler User-Agents but does not publish an official IP feed.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = ["https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"]
+
+[[vendor]]
+id = "google-extended"
+display_name = "Google-Extended"
+enabled = true
+# Google-Extended is a robots.txt product token; crawling uses Googlebot
+# infrastructure, whose published IP ranges are listed below.
+user_agents = ["Google-Extended"]
+asns = ["AS15169"]
+static_cidrs = []
+source_docs = [
+  "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers",
+  "https://developers.google.com/search/apis/ipranges/googlebot.json",
+]
+
+[[vendor.ip_feeds]]
+url = "https://developers.google.com/search/apis/ipranges/googlebot.json"
+type = "json_prefixes"
+
+[[vendor.ip_feeds]]
+url = "https://developers.google.com/search/apis/ipranges/special-crawlers.json"
+type = "json_prefixes"
+
+[[vendor]]
+id = "applebot-extended"
+display_name = "Applebot-Extended"
+enabled = true
+# Applebot-Extended is a robots.txt token; crawling uses Applebot infrastructure.
+user_agents = ["Applebot-Extended", "Applebot"]
+asns = ["AS714"]
+static_cidrs = []
+source_docs = ["https://support.apple.com/en-us/119829"]
+
+[[vendor.ip_feeds]]
+url = "https://search.developer.apple.com/applebot.json"
+type = "json_prefixes"

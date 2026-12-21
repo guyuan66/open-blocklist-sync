@@ -1,0 +1,1 @@
+(http.user_agent contains "ClaudeBot") or (http.user_agent contains "Claude-User") or (http.user_agent contains "Claude-SearchBot")

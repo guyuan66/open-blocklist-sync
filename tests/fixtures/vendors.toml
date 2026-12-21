@@ -1,0 +1,21 @@
+[[vendor]]
+id = "test-a"
+display_name = "Test Vendor A"
+enabled = true
+user_agents = ["AlphaBot"]
+static_cidrs = ["9.9.9.0/24"]
+source_docs = ["https://example.invalid/docs"]
+
+[[vendor.ip_feeds]]
+url = "https://example.invalid/test-a.json"
+type = "json_prefixes"
+
+[[vendor]]
+id = "test-b"
+display_name = "Test Vendor B"
+enabled = false
+user_agents = ["BetaBot", "BetaBot-User"]
+
+[[vendor.ip_feeds]]
+url = "https://example.invalid/test-b.txt"
+type = "plain_cidr"

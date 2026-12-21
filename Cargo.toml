@@ -1,0 +1,33 @@
+[package]
+name = "open-blocklist-sync"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Neutral, configurable sync tool for publicly documented AI crawler User-Agents, IP ranges and ASNs, producing deployable nftables/Cloudflare/Nginx/Caddy/robots.txt rules."
+license = "MIT"
+readme = "README.md"
+keywords = ["robots-txt", "nftables", "cloudflare", "nginx", "caddy"]
+categories = ["command-line-utilities", "network-programming"]
+
+[[bin]]
+name = "blocklist-sync"
+path = "src/main.rs"
+
+[lib]
+name = "open_blocklist_sync"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4", features = ["derive"] }
+hex = "0.4"
+ipnet = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+toml = "0.8"
+ureq = { version = "2", default-features = false, features = ["tls"] }
+
+[profile.release]
+strip = true

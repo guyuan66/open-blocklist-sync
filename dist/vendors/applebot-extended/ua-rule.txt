@@ -1,0 +1,1 @@
+(http.user_agent contains "Applebot-Extended") or (http.user_agent contains "Applebot")
