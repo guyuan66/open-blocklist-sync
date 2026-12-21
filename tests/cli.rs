@@ -173,3 +173,67 @@ fn unknown_vendor_is_an_error() {
     assert!(!out.status.success());
     assert!(String::from_utf8_lossy(&out.stderr).contains("unknown vendor"));
 }
+
+#[test]
+fn shipped_config_validates_and_builds_offline() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let config = root.join("config/vendors.toml");
+    let snapshots = root.join("data/snapshots");
+
+    let out = run(["validate", "--config", config.to_str().unwrap()]);
+    assert_ok(&out);
+
+    let tmp = TempDir::new("shipped");
+    let out = run([
+        "build",
+        "--all",
+        "--offline",
+        "--config",
+        config.to_str().unwrap(),
+        "--snapshots",
+        snapshots.to_str().unwrap(),
+        "--out",
+        tmp.0.to_str().unwrap(),
+    ]);
+    assert_ok(&out);
+
+    let manifest: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(tmp.0.join("manifest.json")).unwrap()).unwrap();
+    let vendors = manifest["vendors"].as_object().unwrap();
+    assert_eq!(vendors.len(), 14);
+    for id in [
+        "amazon",
+        "common-crawl",
+        "cohere",
+        "duckduckgo",
+        "mistral",
+        "diffbot",
+        "omgili",
+    ] {
+        assert!(vendors.contains_key(id), "missing vendor {id}");
+    }
+    // DuckDuckGo ships a real snapshot subset, so it must yield networks.
+    assert!(
+        manifest["vendors"]["duckduckgo"]["aggregated_prefix_count"]
+            .as_u64()
+            .unwrap()
+            > 0
+    );
+    // Anthropic keeps its legacy/observed tokens.
+    let uas: Vec<&str> = manifest["vendors"]["anthropic"]["user_agents"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_str().unwrap())
+        .collect();
+    assert!(uas.contains(&"anthropic-ai"));
+    assert!(uas.contains(&"Claude-Web"));
+    // Meta carries its reference ASN.
+    let asns: Vec<&str> = manifest["vendors"]["meta"]["asns"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v.as_str().unwrap())
+        .collect();
+    assert!(asns.contains(&"AS32934"));
+}

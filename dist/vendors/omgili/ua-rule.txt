@@ -1,0 +1,1 @@
+(http.user_agent contains "omgili") or (http.user_agent contains "omgilibot")

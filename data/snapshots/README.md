@@ -3,8 +3,9 @@
 Each feed is stored as `<vendor-id>/<sha256(feed-url)[0..16]>.<json|txt>`,
 making the mapping from `config/vendors.toml` deterministic.
 
-The bundled files are small **illustrative samples in the official feed
-formats** so the repository builds fully offline right after cloning:
+The bundled files are small **samples in the official feed formats** (mostly
+illustrative; the DuckDuckGo sample is a real published subset) so the
+repository builds fully offline right after cloning:
 
     cargo run -- build --all --offline
 

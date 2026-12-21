@@ -5,6 +5,6 @@
 # rules, so either match blocks the request (OR semantics).
 
 @anthropic_ua {
-    header_regexp User-Agent (?i)(ClaudeBot|Claude-User|Claude-SearchBot)
+    header_regexp User-Agent (?i)(ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|Claude-Web)
 }
 respond @anthropic_ua 403

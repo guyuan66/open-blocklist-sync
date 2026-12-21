@@ -1,1 +1,1 @@
-(http.user_agent contains "ClaudeBot") or (http.user_agent contains "Claude-User") or (http.user_agent contains "Claude-SearchBot")
+(http.user_agent contains "ClaudeBot") or (http.user_agent contains "Claude-User") or (http.user_agent contains "Claude-SearchBot") or (http.user_agent contains "anthropic-ai") or (http.user_agent contains "Claude-Web")

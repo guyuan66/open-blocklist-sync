@@ -40,7 +40,9 @@ type = "json_prefixes"
 id = "anthropic"
 display_name = "Anthropic"
 enabled = true
-user_agents = ["ClaudeBot", "Claude-User", "Claude-SearchBot"]
+# Current tokens plus legacy/observed historical tokens (anthropic-ai,
+# Claude-Web), kept for coverage of older traffic.
+user_agents = ["ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai", "Claude-Web"]
 # Anthropic documents User-Agent tokens but does not publish an official IP feed.
 ip_feeds = []
 asns = []
@@ -84,7 +86,9 @@ enabled = true
 user_agents = ["meta-externalagent", "meta-externalfetcher", "FacebookBot"]
 # Meta documents crawler User-Agents but does not publish an official IP feed.
 ip_feeds = []
-asns = []
+# Reference ASN: AS32934 is Meta/Facebook's publicly documented ASN
+# (informational only; no IP feed is published).
+asns = ["AS32934"]
 static_cidrs = []
 source_docs = ["https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"]
 
@@ -123,3 +127,88 @@ source_docs = ["https://support.apple.com/en-us/119829"]
 [[vendor.ip_feeds]]
 url = "https://search.developer.apple.com/applebot.json"
 type = "json_prefixes"
+
+[[vendor]]
+id = "amazon"
+display_name = "Amazon"
+enabled = true
+user_agents = ["Amazonbot"]
+# Amazon publishes Amazonbot IP ranges as JSON embedded in an HTML documentation
+# page; there is no standalone machine-readable feed URL, so ip_feeds stays empty.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = [
+  "https://developer.amazon.com/amazonbot",
+  "https://developer.amazon.com/amazonbot/ip-addresses/",
+]
+
+[[vendor]]
+id = "common-crawl"
+display_name = "Common Crawl"
+enabled = true
+user_agents = ["CCBot"]
+# Common Crawl documents CCBot but does not publish an official IP feed.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = ["https://commoncrawl.org/ccbot"]
+
+[[vendor]]
+id = "cohere"
+display_name = "Cohere"
+enabled = true
+# cohere-ai is a legacy/observed token; Cohere states it does not currently
+# crawl websites to collect training data (see source_docs).
+user_agents = ["cohere-ai"]
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = ["https://docs.cohere.com/docs/cohere-web-crawlers"]
+
+[[vendor]]
+id = "duckduckgo"
+display_name = "DuckDuckGo"
+enabled = true
+user_agents = ["DuckAssistBot"]
+asns = []
+static_cidrs = []
+source_docs = ["https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot"]
+
+[[vendor.ip_feeds]]
+url = "https://duckduckgo.com/duckassistbot.json"
+type = "json_prefixes"
+
+[[vendor]]
+id = "mistral"
+display_name = "Mistral AI"
+enabled = true
+user_agents = ["MistralAI-User"]
+# Mistral documents crawler tokens; its published IP list is currently empty.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = ["https://docs.mistral.ai/robots"]
+
+[[vendor]]
+id = "diffbot"
+display_name = "Diffbot"
+enabled = true
+user_agents = ["Diffbot", "Diffbot-User"]
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = ["https://docs.diffbot.com/docs/bot-blocking"]
+
+[[vendor]]
+id = "omgili"
+display_name = "Webz.io (Omgili)"
+enabled = true
+user_agents = ["omgili", "omgilibot"]
+# Historical Omgili/Webz.io crawler tokens; no official IP feed is published.
+ip_feeds = []
+asns = []
+static_cidrs = []
+source_docs = [
+  "https://webz.io/blog/web-data/what-is-the-omgili-bot-and-why-is-it-crawling-your-website/",
+]

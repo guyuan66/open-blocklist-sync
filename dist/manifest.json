@@ -1,15 +1,13 @@
 {
   "tool": "open-blocklist-sync",
   "version": "0.1.0",
-  "generated_at": "2026-12-21T09:58:57Z",
-  "content_hash": "94b06bad64597aee4a68520538af64dc14bb54fa10e51b3ec8f53cf2304057f7",
+  "generated_at": "2026-12-21T10:07:16Z",
+  "content_hash": "b38835fa6beaa44a4abe941609816d59bc829d179b9a114ac14aca12cc72a3cf",
   "vendors": {
-    "anthropic": {
-      "display_name": "Anthropic",
+    "amazon": {
+      "display_name": "Amazon",
       "user_agents": [
-        "ClaudeBot",
-        "Claude-User",
-        "Claude-SearchBot"
+        "Amazonbot"
       ],
       "asns": [],
       "ipv4_count": 0,
@@ -18,14 +16,40 @@
       "aggregated_prefix_count": 0,
       "rejected": [],
       "files": {
-        "vendors/anthropic/blocklist.caddy": "063bbc12309410ed9417b5f86660317ef04e3b719e8b0377ada9e89b66c07380",
+        "vendors/amazon/blocklist.caddy": "fa4f269dd849d27a6fb567230f370fa52c28c5d5738707651dd07224d326867b",
+        "vendors/amazon/blocklist.nft": "e93ea9a5aff99f24b2b35bd9c4a6cb96cae88fcbf1045883484adddba324ae80",
+        "vendors/amazon/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
+        "vendors/amazon/ips.conf": "2ef179c4d72ada630f87b05fa0c984441f5233c297bed2c8d1a2a10e7bc29e37",
+        "vendors/amazon/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendors/amazon/robots.txt": "4566931a886d4f8efd1ee20e18f28ae4dbc466ff1e6bee5d904fb7ca75ac9fa4",
+        "vendors/amazon/ua-rule.txt": "43a43dfa2f33f6d3344ad2b34e2c39d23cc59a5b596cd434a1b1305a7c56bb33",
+        "vendors/amazon/user-agents.conf": "1c04230b47ea92d817bf845fbd6c45ae4f1a8626c0b8b96041530a0924f9803f"
+      }
+    },
+    "anthropic": {
+      "display_name": "Anthropic",
+      "user_agents": [
+        "ClaudeBot",
+        "Claude-User",
+        "Claude-SearchBot",
+        "anthropic-ai",
+        "Claude-Web"
+      ],
+      "asns": [],
+      "ipv4_count": 0,
+      "ipv6_count": 0,
+      "raw_prefix_count": 0,
+      "aggregated_prefix_count": 0,
+      "rejected": [],
+      "files": {
+        "vendors/anthropic/blocklist.caddy": "5673bd996e22ed868192090b7a6a3d5a25410d856034e57163d758678f4d5f52",
         "vendors/anthropic/blocklist.nft": "b2e4b550b309537569e57bcd97cac534d9bedcca6e8435b0ac5e45baaf000c56",
         "vendors/anthropic/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
         "vendors/anthropic/ips.conf": "355e5cefac6d85c40653c29ec826fbffff99448780aa69e40a1b2c9b6172f259",
         "vendors/anthropic/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "vendors/anthropic/robots.txt": "b75868be1fff2440b5f39a8b4006874356d9328d2c522ed64d07cd226535682d",
-        "vendors/anthropic/ua-rule.txt": "e090711f3839ef51d77f944bf4922b631995aa146bd4d1e2b47320cf8a5367ef",
-        "vendors/anthropic/user-agents.conf": "2dc764e6b800a16b67041602367466ef0892a678ce1ea1ca555cf99902dc2c59"
+        "vendors/anthropic/robots.txt": "81c9ac960e6693e1c46ab8e3419bb4c66b35d7c5c41ec1e08b1561c6089477d5",
+        "vendors/anthropic/ua-rule.txt": "4781c78f2598da006e9f0cc33df9dd413ea62e6319989b3d87e115c608b37e01",
+        "vendors/anthropic/user-agents.conf": "748068900d37aed9d2ac6e3fd066ac60a1bec99019ad44e0f2987eb8520d8db5"
       }
     },
     "applebot-extended": {
@@ -75,6 +99,95 @@
         "vendors/bytedance/user-agents.conf": "5df2548ebfacbf79b8de9a1a16bcccee669f3ffdca9d8930f08cd682aace6183"
       }
     },
+    "cohere": {
+      "display_name": "Cohere",
+      "user_agents": [
+        "cohere-ai"
+      ],
+      "asns": [],
+      "ipv4_count": 0,
+      "ipv6_count": 0,
+      "raw_prefix_count": 0,
+      "aggregated_prefix_count": 0,
+      "rejected": [],
+      "files": {
+        "vendors/cohere/blocklist.caddy": "355b8e8073b823e09b8307374b06fa3bc6ecfec400d24a60b0790f784a3e305d",
+        "vendors/cohere/blocklist.nft": "9970c25d7c59336180b2109b3396ee7ff041f50bd4b3ee7442332838fb8bc332",
+        "vendors/cohere/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
+        "vendors/cohere/ips.conf": "c5069bd5a47b6f610fe82b14675c660ac83ba6c51190aaa9e68a2048f60960c3",
+        "vendors/cohere/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendors/cohere/robots.txt": "171d0e68177035a1002a56c211e6eae071d166f7fedf181482cc3cb5bbd0e085",
+        "vendors/cohere/ua-rule.txt": "bc775a639a35319791dd7e3788834b004bcea47668a56a31f51dd8c7cd067f84",
+        "vendors/cohere/user-agents.conf": "de3edd32b697dc58e7c7c2f0019e1ee4a12e68efdfc82dec2d7c4145117d48a8"
+      }
+    },
+    "common-crawl": {
+      "display_name": "Common Crawl",
+      "user_agents": [
+        "CCBot"
+      ],
+      "asns": [],
+      "ipv4_count": 0,
+      "ipv6_count": 0,
+      "raw_prefix_count": 0,
+      "aggregated_prefix_count": 0,
+      "rejected": [],
+      "files": {
+        "vendors/common-crawl/blocklist.caddy": "f049276339cc80da3cac3c5fa2fd75f8e204d7d4a01a1f2659dc16aa7647d4c6",
+        "vendors/common-crawl/blocklist.nft": "28456f4a26d32a0b4f76f7e69f90397e5b4e2204460b64e5ec47370aef50e0f4",
+        "vendors/common-crawl/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
+        "vendors/common-crawl/ips.conf": "74b1d1b94f9128f003b765ec9859b2c927b7a5b8dbb9fd3ff327d99677c9cf4b",
+        "vendors/common-crawl/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendors/common-crawl/robots.txt": "912440ff4b2c72f651b20f3914f329636f78a14132f4bf6b508a8cb301ac4505",
+        "vendors/common-crawl/ua-rule.txt": "460a1ab5bab01703054f962934916196d77f4e4dceda3268a54d6c020a18fff7",
+        "vendors/common-crawl/user-agents.conf": "02fa99e207e62ef40ad0c4245061bbb04813988349c48c8b16ab8ba8910a6c69"
+      }
+    },
+    "diffbot": {
+      "display_name": "Diffbot",
+      "user_agents": [
+        "Diffbot",
+        "Diffbot-User"
+      ],
+      "asns": [],
+      "ipv4_count": 0,
+      "ipv6_count": 0,
+      "raw_prefix_count": 0,
+      "aggregated_prefix_count": 0,
+      "rejected": [],
+      "files": {
+        "vendors/diffbot/blocklist.caddy": "fbd1bf38dcfc2fae32a03afadf30d85b63ef31ca03533abfdc1e0182fa655354",
+        "vendors/diffbot/blocklist.nft": "6752f68aad8ad9fcf1b43bd9db24b19693f1afbbc791b2117eb5cceb7ed725ba",
+        "vendors/diffbot/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
+        "vendors/diffbot/ips.conf": "acb31ee486834a623620544709baae70b4608eb668136d7f24b4a2039d5eb3db",
+        "vendors/diffbot/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendors/diffbot/robots.txt": "4fa5f18b3158f4395bfddd28152c3fa5d47daeffa12c64e7f287baf5ddb08a0b",
+        "vendors/diffbot/ua-rule.txt": "eda612f7b159087745a901e2c76be8a8b3ec684f3507a9cae08da32e4a993503",
+        "vendors/diffbot/user-agents.conf": "a659ca21c3129d0f7e0e310dbb30ab7b9326807a95c6a260b5d69f64e5eb37d7"
+      }
+    },
+    "duckduckgo": {
+      "display_name": "DuckDuckGo",
+      "user_agents": [
+        "DuckAssistBot"
+      ],
+      "asns": [],
+      "ipv4_count": 3,
+      "ipv6_count": 0,
+      "raw_prefix_count": 4,
+      "aggregated_prefix_count": 3,
+      "rejected": [],
+      "files": {
+        "vendors/duckduckgo/blocklist.caddy": "f295f185868b8140f1d9a674fc5807ac16c070e30ba7e7a11a52e61f049237a4",
+        "vendors/duckduckgo/blocklist.nft": "e0c760a9fd8f5ebc15d88cdb315bfb798447280cd8ab3bf52bd730ef110acbcc",
+        "vendors/duckduckgo/ip-rule.txt": "132f46db91c200d1d32284d094dacc5a9530763f6226ea69ab20d504c0ff4cf5",
+        "vendors/duckduckgo/ips.conf": "81299ea9a7c1c8e4db93e65c8efe63b9ffe095f88a59aa7c6e43326d6d60e97e",
+        "vendors/duckduckgo/ips.txt": "615f74dbbab693bec920084cbbc92a7f7156f86aea7fd1977b5bd9ef9e58b1da",
+        "vendors/duckduckgo/robots.txt": "03508be7ced5a36b3c94f0ebd39442df5b5214d3395b523782f1a0eef042e413",
+        "vendors/duckduckgo/ua-rule.txt": "2f9bd36a1f719fab110689aa8b398ab00f0c5719f4fcbecf391c4f2a5307f98b",
+        "vendors/duckduckgo/user-agents.conf": "cb086397691fa99da6bceed40864247a9400ce5aa57011468ac8c2a3b2d9fc13"
+      }
+    },
     "google-extended": {
       "display_name": "Google-Extended",
       "user_agents": [
@@ -106,7 +219,9 @@
         "meta-externalfetcher",
         "FacebookBot"
       ],
-      "asns": [],
+      "asns": [
+        "AS32934"
+      ],
       "ipv4_count": 0,
       "ipv6_count": 0,
       "raw_prefix_count": 0,
@@ -121,6 +236,51 @@
         "vendors/meta/robots.txt": "fe401c2acff8437fd1d86c1e47625790bb4222d8548c51fe6acadc929f51b3ea",
         "vendors/meta/ua-rule.txt": "898db0caeca55d0a5eea1ac19c2c57bf9e9c9e7629277de2f8a90ff1bf8b090a",
         "vendors/meta/user-agents.conf": "3f9b0bb4d2753e4ec26bfdc1316715977de0aaa7ce04804634149ce287115d50"
+      }
+    },
+    "mistral": {
+      "display_name": "Mistral AI",
+      "user_agents": [
+        "MistralAI-User"
+      ],
+      "asns": [],
+      "ipv4_count": 0,
+      "ipv6_count": 0,
+      "raw_prefix_count": 0,
+      "aggregated_prefix_count": 0,
+      "rejected": [],
+      "files": {
+        "vendors/mistral/blocklist.caddy": "7014b80f74d9c2cf9d42c1a7f115f06a2c7c5d13c244a2956783cb142274fc5a",
+        "vendors/mistral/blocklist.nft": "46ae5a6036f5e1efbd7e4fd2ab690b43349ca84371ec0a563a6e88a027336ecf",
+        "vendors/mistral/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
+        "vendors/mistral/ips.conf": "485056ffab91679cd0249bbc34868b689978755f9d4fe78d723db7c0e5e2047d",
+        "vendors/mistral/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendors/mistral/robots.txt": "b626c3d71af8bab90dad67ff0e862de853b31d08a3421a643ede58be530d3712",
+        "vendors/mistral/ua-rule.txt": "8cfa2446bf8a170e4bb8a619ee2f4e402ea13557b2c00e646d3bfc05a128de1b",
+        "vendors/mistral/user-agents.conf": "b5a07905aeb81dbac312b2b461a1a792e3fbdd75a0eba36bcc9ffef75a64cab0"
+      }
+    },
+    "omgili": {
+      "display_name": "Webz.io (Omgili)",
+      "user_agents": [
+        "omgili",
+        "omgilibot"
+      ],
+      "asns": [],
+      "ipv4_count": 0,
+      "ipv6_count": 0,
+      "raw_prefix_count": 0,
+      "aggregated_prefix_count": 0,
+      "rejected": [],
+      "files": {
+        "vendors/omgili/blocklist.caddy": "f751fff7c0ac176c2d2849d3b32ac8147dd1a87d63a9591294606987394379fd",
+        "vendors/omgili/blocklist.nft": "84639a27c24ed6347201438b1f282bbb4f7120881c61ff03219f627f81657c65",
+        "vendors/omgili/ip-rule.txt": "187c5459ab8d9ce599ca0bf5cf09412e8c12d3b745a24cf05abf0cee98df402c",
+        "vendors/omgili/ips.conf": "a1534cffe885bc4887bda59da87500928bd037b69b767308547760dcf74739e6",
+        "vendors/omgili/ips.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "vendors/omgili/robots.txt": "e2853dae3e698b8d5c3b7e17b06803e6bda0e0d450bd60411aaa2f3106824389",
+        "vendors/omgili/ua-rule.txt": "ddc4933803654c0e49ed21369592165546d38e6d64697d0b27d61830acde1dab",
+        "vendors/omgili/user-agents.conf": "a51e42a64fcf4ea6c851ecb653fd93340590ef9adaa9d8cd91e8681922b29bbd"
       }
     },
     "openai": {
@@ -180,6 +340,8 @@
       "ClaudeBot",
       "Claude-User",
       "Claude-SearchBot",
+      "anthropic-ai",
+      "Claude-Web",
       "PerplexityBot",
       "Perplexity-User",
       "Bytespider",
@@ -188,26 +350,36 @@
       "FacebookBot",
       "Google-Extended",
       "Applebot-Extended",
-      "Applebot"
+      "Applebot",
+      "Amazonbot",
+      "CCBot",
+      "cohere-ai",
+      "DuckAssistBot",
+      "MistralAI-User",
+      "Diffbot",
+      "Diffbot-User",
+      "omgili",
+      "omgilibot"
     ],
     "asns": [
+      "AS32934",
       "AS15169",
       "AS714"
     ],
-    "ipv4_count": 454,
+    "ipv4_count": 457,
     "ipv6_count": 43,
-    "raw_prefix_count": 1065,
-    "aggregated_prefix_count": 497,
+    "raw_prefix_count": 1069,
+    "aggregated_prefix_count": 500,
     "rejected": [],
     "files": {
-      "combined/blocklist.caddy": "8624136ba15beec6595c8c64a3d746ba2e6ce46c2f8da1a7d80e7ec3c9febf7f",
-      "combined/blocklist.nft": "0e92d7ec71218e03e7aeddd03e9f413dd4c2a4f84bda61cb9409a0ead65fe8b4",
-      "combined/ip-rule.txt": "68bcb67c26b1c86e1684b59bcba5ab8ca47333b6aa08eb815c82d8d25ee61ecb",
-      "combined/ips.conf": "3f911b0f1bd061ddbcf455c836540cdac855c46d92cde335c1d27abd7b1703ba",
-      "combined/ips.txt": "f96b551b8777555e0c606a24d1031c6add576921c17190453808f9ee69ece024",
-      "combined/robots.txt": "d9ed01e9d0b158570f757be797c28a966b580a8655ab4c10245d4b001b2a0be9",
-      "combined/ua-rule.txt": "77457fa06cd50ce085468a5aa068b21c7f1b6a6a243e3bf4e053915df041aeb5",
-      "combined/user-agents.conf": "668a4687d98670a71151e13ffe22a86b270496bcb14897a3634bf263c499334d"
+      "combined/blocklist.caddy": "882d9066f292551608e7f72b7b50b7fa0b9f8852eaa255382615fff3870e71ec",
+      "combined/blocklist.nft": "82c3bb3f2e1734f64f64ff3a27edd3864719cf35aa79ec9a7eeb41e88da1848b",
+      "combined/ip-rule.txt": "46bed842136d0dde9116713819a72738764321923c27eaada4247ea6ac9600c6",
+      "combined/ips.conf": "889363ae2020ad1f00aa1f7a31ca7006ec7a62088272c945ea0d67bfd38326bc",
+      "combined/ips.txt": "093cea5b80b33baa30d1c89831c0fd4457e57648288f2be1311d830e237891d7",
+      "combined/robots.txt": "f8898d981b8eb49a42e5ba45c531dcb8588d8db4d35692c00372a7fb459d24f2",
+      "combined/ua-rule.txt": "714a79f970cb93cb3062798c9d2ed9bb35b47d49637cf3a53590eab215a2a85b",
+      "combined/user-agents.conf": "621bb3ea2af6b6f601131ef921511ee306e75c50df9a9644045136cc56df1eb4"
     }
   }
 }

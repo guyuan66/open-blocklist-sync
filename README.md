@@ -14,12 +14,25 @@ into the format you choose. What you deploy is entirely your decision.
 | Vendor block        | User-Agent tokens (documented)                    | Official IP feeds                          | ASN     |
 | ------------------- | ------------------------------------------------- | ------------------------------------------ | ------- |
 | `openai`            | GPTBot, OAI-SearchBot, ChatGPT-User               | gptbot / searchbot / chatgpt-user JSON     | —       |
-| `anthropic`         | ClaudeBot, Claude-User, Claude-SearchBot          | none published                             | —       |
+| `anthropic`         | ClaudeBot, Claude-User, Claude-SearchBot (+ legacy/observed: anthropic-ai, Claude-Web) | none published | — |
 | `perplexity`        | PerplexityBot, Perplexity-User                    | perplexitybot / perplexity-user JSON       | —       |
 | `bytedance`         | Bytespider                                        | none published                             | —       |
-| `meta`              | meta-externalagent, meta-externalfetcher, FacebookBot | none published                         | —       |
-| `google-extended`   | Google-Extended (robots token; Googlebot infra)   | googlebot / special-crawlers JSON          | AS15169 |
-| `applebot-extended` | Applebot-Extended, Applebot                       | applebot JSON                              | AS714   |
+| `meta`              | meta-externalagent, meta-externalfetcher, FacebookBot | none published                         | AS32934 (reference) |
+| `google-extended` ⚠ | Google-Extended (robots token; Googlebot infra)   | googlebot / special-crawlers JSON          | AS15169 |
+| `applebot-extended` ⚠ | Applebot-Extended, Applebot                   | applebot JSON                              | AS714   |
+| `amazon`            | Amazonbot                                         | none (IP list is JSON embedded in HTML docs) | —     |
+| `common-crawl`      | CCBot                                             | none published                             | —       |
+| `cohere`            | cohere-ai (legacy/observed)                       | none published                             | —       |
+| `duckduckgo`        | DuckAssistBot                                     | duckassistbot JSON                         | —       |
+| `mistral`           | MistralAI-User                                    | none published                             | —       |
+| `diffbot`           | Diffbot, Diffbot-User                             | none published                             | —       |
+| `omgili`            | omgili, omgilibot                                 | none published                             | —       |
+
+> ⚠ **Shared-infrastructure caution (`google-extended`, `applebot-extended`):**
+> these blocks include Googlebot / Applebot infrastructure ranges that also
+> serve normal web search. Blocking those IPs can hurt regular search
+> indexing. To opt out of AI training only, prefer the `Google-Extended` /
+> `Applebot-Extended` tokens in `robots.txt` over IP-based blocks.
 
 Every block is declarative and editable in [`config/vendors.toml`](config/vendors.toml);
 `source_docs` links the vendor documentation backing each entry. Adding or
