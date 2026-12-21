@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo test
+      - name: Validate config
+        run: cargo run -- validate
+      - name: Offline build
+        run: cargo run -- build --all --offline
+      - name: Verify outputs
+        run: |
+          test -s dist/manifest.json
+          test -s dist/combined/blocklist.nft
+          test -s dist/combined/robots.txt
+          python3 -c "import json; json.load(open('dist/manifest.json'))"

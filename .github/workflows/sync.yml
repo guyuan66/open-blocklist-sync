@@ -1,0 +1,43 @@
+name: Daily sync
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Validate config
+        run: cargo run --release -- validate
+      - name: Fetch vendor feeds
+        run: cargo run --release -- fetch
+      - name: Rebuild dist from fresh snapshots
+        run: cargo run --release -- build --all --offline
+      - name: Verify outputs
+        run: |
+          test -s dist/manifest.json
+          test -s dist/combined/blocklist.nft
+          python3 -c "import json; json.load(open('dist/manifest.json'))"
+      - name: Commit and push only on effective changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain -- dist data/snapshots)" ]; then
+            git add dist data/snapshots
+            git commit -m "chore: daily blocklist sync $(date -u +%Y-%m-%d)"
+            git push
+          else
+            echo "No effective changes; skipping commit."
+          fi
