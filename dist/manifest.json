@@ -1,8 +1,8 @@
 {
   "tool": "open-blocklist-sync",
   "version": "0.1.0",
-  "generated_at": "2026-12-21T10:07:16Z",
-  "content_hash": "b38835fa6beaa44a4abe941609816d59bc829d179b9a114ac14aca12cc72a3cf",
+  "generated_at": "2026-12-22T10:59:30Z",
+  "content_hash": "19999eb4ea8921346de626148b5c746556ef4b36b63f72013f759ed41b571847",
   "vendors": {
     "amazon": {
       "display_name": "Amazon",
@@ -172,17 +172,17 @@
         "DuckAssistBot"
       ],
       "asns": [],
-      "ipv4_count": 3,
+      "ipv4_count": 484,
       "ipv6_count": 0,
-      "raw_prefix_count": 4,
-      "aggregated_prefix_count": 3,
+      "raw_prefix_count": 486,
+      "aggregated_prefix_count": 484,
       "rejected": [],
       "files": {
-        "vendors/duckduckgo/blocklist.caddy": "f295f185868b8140f1d9a674fc5807ac16c070e30ba7e7a11a52e61f049237a4",
-        "vendors/duckduckgo/blocklist.nft": "e0c760a9fd8f5ebc15d88cdb315bfb798447280cd8ab3bf52bd730ef110acbcc",
-        "vendors/duckduckgo/ip-rule.txt": "132f46db91c200d1d32284d094dacc5a9530763f6226ea69ab20d504c0ff4cf5",
-        "vendors/duckduckgo/ips.conf": "81299ea9a7c1c8e4db93e65c8efe63b9ffe095f88a59aa7c6e43326d6d60e97e",
-        "vendors/duckduckgo/ips.txt": "615f74dbbab693bec920084cbbc92a7f7156f86aea7fd1977b5bd9ef9e58b1da",
+        "vendors/duckduckgo/blocklist.caddy": "b4911e060a29e155266f80835318a5d212e2279086a5aa10a806e0c8fad97213",
+        "vendors/duckduckgo/blocklist.nft": "f60840310679eee9f06a1b9b720bd0780fcb48872758baefb6762ff7cd210d16",
+        "vendors/duckduckgo/ip-rule.txt": "51b744b2829497ae1e804216d16e421032216b9d63a2fd8dc02e3770cfb5b0e5",
+        "vendors/duckduckgo/ips.conf": "ed11d5b7e6df22512a009ee27b5790aaecef044869943ee3c93233f7fe1a7157",
+        "vendors/duckduckgo/ips.txt": "be8817b97bc723d320ae5ec5a27af31f6712d9773445006fe1950e2a627cb753",
         "vendors/duckduckgo/robots.txt": "03508be7ced5a36b3c94f0ebd39442df5b5214d3395b523782f1a0eef042e413",
         "vendors/duckduckgo/ua-rule.txt": "2f9bd36a1f719fab110689aa8b398ab00f0c5719f4fcbecf391c4f2a5307f98b",
         "vendors/duckduckgo/user-agents.conf": "cb086397691fa99da6bceed40864247a9400ce5aa57011468ac8c2a3b2d9fc13"
@@ -366,17 +366,17 @@
       "AS15169",
       "AS714"
     ],
-    "ipv4_count": 457,
+    "ipv4_count": 938,
     "ipv6_count": 43,
-    "raw_prefix_count": 1069,
-    "aggregated_prefix_count": 500,
+    "raw_prefix_count": 1551,
+    "aggregated_prefix_count": 981,
     "rejected": [],
     "files": {
-      "combined/blocklist.caddy": "882d9066f292551608e7f72b7b50b7fa0b9f8852eaa255382615fff3870e71ec",
-      "combined/blocklist.nft": "82c3bb3f2e1734f64f64ff3a27edd3864719cf35aa79ec9a7eeb41e88da1848b",
-      "combined/ip-rule.txt": "46bed842136d0dde9116713819a72738764321923c27eaada4247ea6ac9600c6",
-      "combined/ips.conf": "889363ae2020ad1f00aa1f7a31ca7006ec7a62088272c945ea0d67bfd38326bc",
-      "combined/ips.txt": "093cea5b80b33baa30d1c89831c0fd4457e57648288f2be1311d830e237891d7",
+      "combined/blocklist.caddy": "84a3ec1009899e5438ff911b4eb2d8bfbf6996964002cfa78a16fa7e36744a4f",
+      "combined/blocklist.nft": "8f10626edb26e6162a626e702bfda9a5ed8332e1d1185e8e24048dafab48ae8f",
+      "combined/ip-rule.txt": "d0782d912b4a1d2354e4725e880722711a736293dc074ae669723acc85640409",
+      "combined/ips.conf": "ce6d639ef2db038dc5732dcb94f7744ebd5e7c9f15aa904e295d75c48018c69c",
+      "combined/ips.txt": "edc9d2547f2f5aa14245524478425ef7ebc8d274db904c996ba597dc04e4a652",
       "combined/robots.txt": "f8898d981b8eb49a42e5ba45c531dcb8588d8db4d35692c00372a7fb459d24f2",
       "combined/ua-rule.txt": "714a79f970cb93cb3062798c9d2ed9bb35b47d49637cf3a53590eab215a2a85b",
       "combined/user-agents.conf": "621bb3ea2af6b6f601131ef921511ee306e75c50df9a9644045136cc56df1eb4"
